@@ -1,0 +1,23 @@
+{% load i18n site %}<article class="card{% if not dish.is_available %} out{% endif %}">
+  <a class="pic" href="{{ dish.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ dish.image_url }}" alt="" width="480" height="480" loading="lazy"></a>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'menu:favourite' dish.slug %}" class="fav" data-favourite>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="icon-btn" aria-label="{% blocktranslate with dish=dish.label %}Favourite {{ dish }}{% endblocktranslate %}" aria-pressed="{{ dish.is_favourite|yesno:'true,false,false' }}"><svg><use href="#i-heart"/></svg></button>
+  </form>
+  {% endif %}
+  <div class="card-body">
+    <h3><a href="{{ dish.get_absolute_url }}">{{ dish.label }}</a></h3>
+    <p>{{ dish.details|truncatechars:90 }}</p>
+    {% include "menu/_tags.html" %}
+    <div class="buy">
+      <strong>{{ dish.price|money }}</strong>
+      {% if dish.is_available %}
+      <form method="post" action="{% url 'orders:cart_update' dish.pk %}" data-add>
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn small-btn" aria-label="{% blocktranslate with dish=dish.label %}Add {{ dish }} to cart{% endblocktranslate %}">{% translate "Add" %}</button>
+      </form>
+      {% else %}<span class="muted">{% translate "Sold out" %}</span>{% endif %}
+    </div>
+  </div>
+</article>

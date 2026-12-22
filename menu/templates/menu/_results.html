@@ -1,0 +1,6 @@
+{% load i18n %}<p class="muted" role="status">{% blocktranslate count n=dishes|length %}{{ n }} dish{% plural %}{{ n }} dishes{% endblocktranslate %}</p>
+{% if dishes %}
+<div class="cards">{% for dish in dishes %}{% include "menu/_card.html" %}{% endfor %}</div>
+{% else %}
+<div class="empty"><h2>{% translate "Nothing matches that" %}</h2><p>{% translate "Try another word or fewer filters." %}</p><a class="btn" href="{% url 'menu:list' %}">{% translate "Clear filters" %}</a></div>
+{% endif %}

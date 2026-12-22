@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Log in" %}{% endblock %}
+{% block content %}
+<section class="wrap page narrow">
+  <h1>{% translate "Log in" %}</h1>
+  <form method="post" class="panel">{% csrf_token %}{{ form.non_field_errors }}{% include "partials/field.html" with field=form.username %}{% include "partials/field.html" with field=form.password %}
+    <label class="check">{{ form.remember }}<span>{{ form.remember.label }}</span></label>
+    <input type="hidden" name="next" value="{{ next }}"><button class="btn wide">{% translate "Log in" %}</button></form>
+  <p><a href="{% url 'users:reset' %}">{% translate "Forgot your password?" %}</a></p>
+  <p>{% translate "New here?" %} <a href="{% url 'users:register' %}">{% translate "Create an account" %}</a></p>
+</section>
+{% endblock %}

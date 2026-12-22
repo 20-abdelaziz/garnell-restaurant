@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <div class="head"><h1>{% translate "Dashboard" %}</h1><div class="row"><a href="{% url 'admin:menu_dish_changelist' %}">{% translate "Edit menu" %}</a><a href="{% url 'admin:book_table_reservation_changelist' %}">{% translate "All bookings" %}</a><a href="{% url 'admin:core_contactmessage_changelist' %}">{% translate "Messages" %} ({{ unread }})</a><a href="{% url 'admin:core_restaurant_change' 1 %}">{% translate "Settings" %}</a></div></div>
+  <dl class="facts">
+    <div><dt>{% translate "sales today" %}, {% blocktranslate count n=today.orders %}{{ n }} order{% plural %}{{ n }} orders{% endblocktranslate %}</dt><dd>{{ today.revenue|money }}</dd></div>
+    <div><dt>{% translate "orders in progress" %}</dt><dd>{{ active_orders|length }}</dd></div>
+    <div><dt>{% translate "guests booked today" %}</dt><dd>{{ guests_today }}</dd></div>
+    <div><dt>{% translate "average order, last 14 days" %}</dt><dd>{{ average|money }}</dd></div>
+  </dl>
+
+  <h2>{% translate "Orders in progress" %}</h2>
+  {% if active_orders %}
+  <div class="scroll"><table>
+    <thead><tr><th>{% translate "Order" %}</th><th>{% translate "Dishes" %}</th><th>{% translate "Customer" %}</th><th class="num">{% translate "Total" %}</th><th>{% translate "Status" %}</th><th>{% translate "Move to" %}</th></tr></thead>
+    <tbody>{% for o in active_orders %}<tr>
+      <td><a href="{{ o.get_absolute_url }}">{{ o.number }}</a><br><span class="muted">{{ o.created_at|timesince }}</span></td>
+      <td>{% for i in o.items.all %}{{ i.quantity }} × {{ i.label }}{% if not forloop.last %}<br>{% endif %}{% endfor %}{% if o.notes %}<br><em>{{ o.notes }}</em>{% endif %}</td>
+      <td>{{ o.name }}<br><span class="muted">{{ o.get_fulfilment_display }}</span></td>
+      <td class="num">{{ o.total|money }}</td>
+      <td><span class="pill {{ o.status }}">{{ o.get_status_display }}</span></td>
+      <td><form method="post" action="{% url 'dashboard:set_status' o.pk %}" class="row tight">{% csrf_token %}{% for s in o.next_statuses %}<button name="status" value="{{ s.value }}" class="{% if s.value == 'cancelled' %}link{% else %}btn small-btn{% endif %}">{% if s.value == 'cancelled' %}{% translate "Cancel" %}{% else %}{{ s.label }}{% endif %}</button>{% endfor %}</form></td>
+    </tr>{% endfor %}</tbody></table></div>
+  {% else %}<p class="muted">{% translate "Nothing cooking right now." %}</p>{% endif %}
+
+  <h2>{% translate "Sales, last 14 days" %}: {{ revenue|money }}, {% blocktranslate count n=order_total %}{{ n }} order{% plural %}{{ n }} orders{% endblocktranslate %}</h2>
+  {% if revenue %}
+  <div class="chart" role="img" aria-label="{% translate 'Bar chart of daily sales. The same numbers are in the table below.' %}">
+    {% for d in days %}<div class="bar" tabindex="0"><span class="tip">{{ d.date|day }}<br><strong>{{ d.revenue|money }}</strong>, {% blocktranslate count n=d.orders %}{{ n }} order{% plural %}{{ n }} orders{% endblocktranslate %}</span><span class="col"><i style="height:{% widthratio d.height 1 1 %}%">{% if d.is_peak %}<b>{{ d.revenue|money }}</b>{% endif %}</i></span><small>{{ d.date|date:"j" }}</small></div>{% endfor %}
+  </div>
+  <details><summary>{% translate "See as a table" %}</summary><div class="scroll"><table><thead><tr><th>{% translate "Day" %}</th><th class="num">{% translate "Orders" %}</th><th class="num">{% translate "Sales" %}</th></tr></thead><tbody>{% for d in days %}<tr><td>{{ d.date|day }}</td><td class="num">{{ d.orders }}</td><td class="num">{{ d.revenue|money }}</td></tr>{% endfor %}</tbody></table></div></details>
+  {% else %}<p class="muted">{% translate "Sales show up here after the first order." %}</p>{% endif %}
+
+  <div class="halves">
+    <div><h2>{% translate "Best sellers" %}</h2><ul class="rows">{% for d in top_dishes %}<li><span>{{ d.name }}</span><strong>{% blocktranslate with n=d.sold %}{{ n }} sold{% endblocktranslate %}</strong></li>{% empty %}<li class="muted">{% translate "No sales yet." %}</li>{% endfor %}</ul></div>
+    <div><h2>{% translate "Tables today" %}</h2><ul class="rows">{% for r in tonight %}<li><a href="{{ r.get_absolute_url }}">{{ r.time|clock }}, {{ r.name }}</a><strong>{% blocktranslate count n=r.guests %}{{ n }} guest{% plural %}{{ n }} guests{% endblocktranslate %}</strong></li>{% empty %}<li class="muted">{% translate "No bookings today." %}</li>{% endfor %}</ul></div>
+  </div>
+</section>
+{% endblock %}

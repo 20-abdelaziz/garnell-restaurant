@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{% translate "Book a table" %}{% endblock %}
+{% block content %}
+<section class="wrap page two">
+  <div>
+    <h1>{% translate "Book a table" %}</h1>
+    <p class="lead">{% blocktranslate with minutes=restaurant.seating_minutes %}Your table is yours for {{ minutes }} minutes.{% endblocktranslate %}</p>
+    <form method="post" class="panel" data-booking data-slots-url="{% url 'book_table:slots' %}">
+      {% csrf_token %}{{ form.non_field_errors }}
+      <div class="pair">
+        {% include "partials/field.html" with field=form.date %}
+        {% include "partials/field.html" with field=form.guests %}
+      </div>
+      <fieldset class="slots{% if form.time.errors %} bad{% endif %}">
+        <legend>{% translate "Time" %}</legend>
+        <div class="chips" data-slots>
+          {% for s in slots %}<label><input type="radio" name="time" value="{{ s.time|time:'H:i' }}" required{% if not s.available %} disabled{% elif form.time.value|slice:":5" == s.time|time:"H:i" %} checked{% endif %}><span>{{ s.time|clock }}</span></label>{% empty %}<p class="muted">{% translate "Pick a valid date to see times." %}</p>{% endfor %}
+        </div>
+        {{ form.time.errors }}
+      </fieldset>
+      {% include "partials/field.html" with field=form.name %}
+      <div class="pair">
+        {% include "partials/field.html" with field=form.email %}
+        {% include "partials/field.html" with field=form.phone %}
+      </div>
+      {% include "partials/field.html" with field=form.notes %}
+      <button class="btn">{% translate "Book table" %}</button>
+    </form>
+  </div>
+  <aside class="faq">
+    <h2>{% translate "Good to know" %}</h2>
+    <p>{% blocktranslate with opens=restaurant.opens|clock closes=restaurant.closes|clock last=restaurant.last_seating|clock %}Open daily from {{ opens }} to {{ closes }}. The last table is at {{ last }}.{% endblocktranslate %}</p>
+    <p>{% blocktranslate with n=restaurant.max_party %}Online booking is for up to {{ n }} guests.{% endblocktranslate %} <a href="{% url 'core:contact' %}">{% translate "Write to us for a bigger group" %}</a></p>
+    <p>{% translate "Already booked?" %} <a href="{% url 'book_table:find' %}">{% translate "Find your booking" %}</a></p>
+  </aside>
+</section>
+{% endblock %}

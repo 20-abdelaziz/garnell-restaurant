@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{% translate "Your booking" %}{% endblock %}
+{% block content %}
+<section class="wrap page narrow">
+  <h1>{% if reservation.status == "cancelled" %}{% translate "Booking cancelled" %}{% elif reservation.is_upcoming %}{% translate "Your table is booked" %}{% else %}{% translate "Past booking" %}{% endif %}</h1>
+  <div class="ticket">
+    <p class="big">{{ reservation.date|day }}<br>{% blocktranslate with start=reservation.time|clock end=reservation.ends_at|clock %}{{ start }} to {{ end }}{% endblocktranslate %}</p>
+    <p>{{ reservation.name }}, {% blocktranslate count n=reservation.guests %}{{ n }} guest{% plural %}{{ n }} guests{% endblocktranslate %}<br><bdi>{{ restaurant.address }}</bdi></p>
+    {% if reservation.notes %}<p>{% translate "Note" %}: {{ reservation.notes }}</p>{% endif %}
+    <p class="code"><span>{% translate "Booking code" %}</span><strong>{{ reservation.code }}</strong></p>
+  </div>
+  {% if reservation.is_upcoming %}
+  <p class="muted">{% translate "Keep the code: with your email, it lets you find or cancel this booking." %}</p>
+  <form method="post" action="{% url 'book_table:cancel' reservation.code %}" data-confirm="{% translate 'Cancel this booking?' %}">{% csrf_token %}<button class="btn ghost">{% translate "Cancel booking" %}</button></form>
+  {% else %}<a class="btn" href="{% url 'book_table:book' %}">{% translate "Book again" %}</a>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{% translate "Security" %}{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <p class="crumbs"><a href="{% url 'users:account' %}">{% translate "Your account" %}</a></p>
+  <h1>{% translate "Security" %}</h1>
+  <ul class="rows settings">
+    <li><div><strong>{% translate "Two-step login" %}</strong><br><span class="muted">{% if two_factor %}{% translate "On. Logging in needs a code from your app." %}{% else %}{% translate "Off. Add a code from your phone, so a stolen password isn't enough." %}{% endif %}</span></div>
+      {% if two_factor %}<a class="btn ghost" href="{% url 'security:off' %}">{% translate "Turn off" %}</a>{% else %}<a class="btn" href="{% url 'security:setup' %}">{% translate "Turn on" %}</a>{% endif %}</li>
+    <li><div><strong>{% translate "Password" %}</strong><br><span class="muted">{% translate "Changing it signs you out everywhere else." %}</span></div><a class="btn ghost" href="{% url 'users:password' %}">{% translate "Change password" %}</a></li>
+    <li><div><strong>{% translate "Other devices" %}</strong><br><span class="muted">{% translate "Lost a phone, or used a shared computer?" %}</span></div><a class="btn ghost" href="{% url 'security:sign_out_others' %}">{% translate "Sign out others" %}</a></li>
+  </ul>
+  <h2>{% translate "Recent activity" %}</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>{% translate "What" %}</th><th>{% translate "When" %}</th><th>{% translate "Address" %}</th><th>{% translate "Device" %}</th></tr></thead>
+    <tbody>{% for e in events %}<tr><td>{{ e.get_kind_display }}</td><td>{{ e.created_at|day }}, {{ e.created_at|clock }}</td><td><bdi>{{ e.ip|default:"" }}</bdi></td><td class="muted"><bdi>{{ e.device|truncatechars:70 }}</bdi></td></tr>{% empty %}<tr><td colspan="4" class="muted">{% translate "Nothing yet." %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

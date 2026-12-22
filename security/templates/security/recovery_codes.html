@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Recovery codes" %}{% endblock %}
+{% block content %}
+<section class="wrap page narrow">
+  <h1>{% translate "Two-step login is on" %}</h1>
+  <p class="lead">{% translate "Save these recovery codes somewhere safe. Each one gets you in once if you lose your phone, and we can't show them again." %}</p>
+  <ul class="codes panel" dir="ltr">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+  <a class="btn" href="{% url 'security:overview' %}">{% translate "I saved them" %}</a>
+</section>
+{% endblock %}

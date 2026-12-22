@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Contact" %}{% endblock %}
+{% block content %}
+<section class="wrap page two">
+  <div>
+    <h1>{% translate "Get in touch" %}</h1>
+    <p class="lead">{% translate "Questions, allergies, large groups: write to us and we'll answer by email." %}</p>
+    <form method="post" class="panel">
+      {% csrf_token %}{{ form.non_field_errors }}
+      {% for field in form.visible_fields %}{% include "partials/field.html" %}{% endfor %}
+      <div hidden>{{ form.website }}</div>
+      <button class="btn">{% translate "Send message" %}</button>
+    </form>
+  </div>
+  {% if faqs %}
+  <aside class="faq">
+    <h2>{% translate "Quick answers" %}</h2>
+    {% for faq in faqs %}<details{% if forloop.first %} open{% endif %}><summary>{{ faq.title }}</summary><p>{{ faq.filled_answer|linebreaksbr }}</p></details>
+    {% endfor %}
+  </aside>
+  {% endif %}
+</section>
+{% endblock %}

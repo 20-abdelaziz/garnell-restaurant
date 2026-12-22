@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{{ dish.label }}{% endblock %}
+{% block description %}{{ dish.details|truncatechars:150 }}{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <p class="crumbs"><a href="{% url 'menu:list' %}">{% translate "Menu" %}</a> / <a href="{% url 'menu:list' %}?category={{ dish.category.slug }}">{{ dish.category.label }}</a></p>
+  <div class="dish">
+    <img src="{{ dish.image_url }}" alt="{{ dish.label }}" width="480" height="480">
+    <div>
+      <h1>{{ dish.label }}</h1>
+      {% include "menu/_tags.html" %}
+      <p class="lead">{{ dish.details|linebreaksbr }}</p>
+      <p class="price">{{ dish.price|money }}</p>
+      {% if dish.is_available %}
+      <form method="post" action="{% url 'orders:cart_update' dish.pk %}" class="row" data-add>
+        {% csrf_token %}
+        <span class="qty"><button type="button" data-step="-1" aria-label="{% translate 'One fewer' %}">−</button><input type="number" name="quantity" value="1" min="1" max="20" aria-label="{% translate 'Quantity' %}"><button type="button" data-step="1" aria-label="{% translate 'One more' %}">+</button></span>
+        <button class="btn">{% translate "Add to cart" %}</button>
+      </form>
+      {% else %}<p class="notice">{% translate "Sold out today. Check back tomorrow." %}</p>{% endif %}
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'menu:favourite' dish.slug %}" data-favourite class="fav-line">{% csrf_token %}
+        <button class="link" aria-pressed="{{ dish.is_favourite|yesno:'true,false,false' }}"><svg><use href="#i-heart"/></svg>{% translate "Favourite" %}</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if together %}
+<section class="wrap band"><h2>{% translate "Often ordered together" %}</h2><div class="cards">{% for dish in together %}{% include "menu/_card.html" %}{% endfor %}</div></section>
+{% endif %}
+
+<section class="wrap band reviews">
+  <h2>{% translate "Reviews" %}</h2>
+  <div class="two">
+    <div>
+      {% for r in reviews %}
+      <article class="review"><p><strong>{{ r.user.first_name|default:r.user.username }}</strong> <span class="stars" role="img" aria-label="{% blocktranslate with n=r.rating %}{{ n }} out of 5{% endblocktranslate %}">{% for i in "12345" %}{% if forloop.counter <= r.rating %}<svg aria-hidden="true"><use href="#i-star"/></svg>{% endif %}{% endfor %}</span> <span class="muted">{{ r.updated_at|date:"DATE_FORMAT" }}</span></p>{% if r.comment %}<p>{{ r.comment|linebreaksbr }}</p>{% endif %}</article>
+      {% empty %}<p class="muted">{% translate "No reviews yet." %}</p>{% endfor %}
+    </div>
+    {% if can_review %}
+    <form method="post" action="{% url 'menu:review' dish.slug %}" class="panel"><h3>{% if form.instance.pk %}{% translate "Edit your review" %}{% else %}{% translate "How was it?" %}{% endif %}</h3>
+      {% csrf_token %}{% for field in form %}{% include "partials/field.html" %}{% endfor %}<button class="btn">{% translate "Publish review" %}</button></form>
+    {% else %}<p class="notice">{% translate "You can review a dish once an order with it is completed." %}{% if not user.is_authenticated %} <a href="{% url 'users:login' %}?next={{ request.path }}">{% translate "Log in" %}</a>{% endif %}</p>{% endif %}
+  </div>
+</section>
+
+{% if related %}
+<section class="wrap band"><h2>{% blocktranslate with category=dish.category.label %}More from {{ category }}{% endblocktranslate %}</h2><div class="cards">{% for dish in related %}{% include "menu/_card.html" %}{% endfor %}</div></section>
+{% endif %}
+{% endblock %}

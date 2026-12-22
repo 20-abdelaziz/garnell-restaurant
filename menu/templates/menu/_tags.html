@@ -1,0 +1,6 @@
+{% load i18n %}<ul class="tags">
+  {% if dish.review_count %}<li class="stars"><svg aria-hidden="true"><use href="#i-star"/></svg>{{ dish.rating|floatformat:1 }} ({{ dish.review_count }})</li>{% endif %}
+  {% if dish.is_vegetarian %}<li>{% translate "Vegetarian" %}</li>{% endif %}
+  {% if dish.is_spicy %}<li>{% translate "Spicy" %}</li>{% endif %}
+  {% if dish.is_raw %}<li>{% translate "Raw fish" %}</li>{% endif %}
+</ul>

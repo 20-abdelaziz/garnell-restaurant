@@ -1,0 +1,98 @@
+{% load static i18n site %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as RTL %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{{ RTL|yesno:'rtl,ltr' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Sushi & poke" %}{% endblock %} | {{ restaurant.name }}</title>
+  <meta name="description" content="{% block description %}{% translate "Fresh sushi, poke bowls and hot Japanese dishes. Order online or book a table." %}{% endblock %}">
+  <meta name="theme-color" content="#ff7f57">
+  <meta property="og:title" content="{{ restaurant.name }}">
+  <meta property="og:type" content="website">
+  {% for l in languages %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ l.url }}">
+  {% endfor %}<link rel="icon" href="{% static 'image/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+  {% if LANGUAGE_CODE == "ar" %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&display=swap">{% endif %}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block styles %}{% endblock %}
+  <script src="{% static 'js/theme.js' %}"></script>
+  {{ js_text|json_script:"js-text" }}
+  <script src="{% static 'js/app.js' %}" defer></script>
+  <script src="{% static 'js/waiter.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">{% translate "Skip to content" %}</a>
+  {% include "partials/icons.html" %}
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="mark" href="{% url 'core:home' %}">{{ restaurant.name }}</a>
+      <nav class="nav" id="nav" aria-label="{% translate 'Main' %}">
+        {% with name=request.resolver_match.view_name|default:"" %}
+        <a href="{% url 'menu:list' %}"{% if "menu:" in name %} aria-current="page"{% endif %}>{% translate "Menu" %}</a>
+        <a href="{% url 'book_table:book' %}"{% if "book_table:" in name %} aria-current="page"{% endif %}>{% translate "Book a table" %}</a>
+        <a href="{% url 'core:about' %}"{% if name == "core:about" %} aria-current="page"{% endif %}>{% translate "About" %}</a>
+        <a href="{% url 'core:contact' %}"{% if name == "core:contact" %} aria-current="page"{% endif %}>{% translate "Contact" %}</a>
+        {% if user.is_staff %}<a href="{% url 'dashboard:overview' %}"{% if "dashboard:" in name %} aria-current="page"{% endif %}>{% translate "Dashboard" %}</a>{% endif %}
+        {% endwith %}
+      </nav>
+      <div class="tools">
+        <details class="lang" data-lang>
+          <summary class="icon-btn" aria-label="{% translate 'Language' %}">{{ LANGUAGE_CODE|upper }}</summary>
+          <ul>{% for l in languages %}<li><a href="{{ l.url }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.code == LANGUAGE_CODE %} aria-current="true"{% endif %}>{{ l.name }}</a></li>{% endfor %}</ul>
+        </details>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="{% translate 'Switch between light and dark theme' %}"><svg><use href="#i-theme"/></svg></button>
+        <a class="icon-btn" href="{% if user.is_authenticated %}{% url 'users:account' %}{% else %}{% url 'users:login' %}{% endif %}" aria-label="{% if user.is_authenticated %}{% translate 'Your account' %}{% else %}{% translate 'Log in' %}{% endif %}"><svg><use href="#i-user"/></svg></a>
+        <a class="icon-btn" href="{% url 'orders:cart' %}" aria-label="{% translate 'Cart' %}"><svg><use href="#i-bag"/></svg><span class="badge" data-cart-count{% if not cart_count %} hidden{% endif %}>{{ cart_count }}</span></a>
+        <button class="icon-btn burger" type="button" aria-label="{% translate 'Menu' %}" aria-expanded="false" aria-controls="nav" data-nav-toggle><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toasts" role="status" aria-live="polite" data-toasts>
+    {% for message in messages %}<p class="toast {{ message.tags }}">{{ message }}</p>{% endfor %}
+  </div>
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="mark">{{ restaurant.name }}</p>
+        <p>{% translate "Sushi, poke and a warm bowl of ramen, made to order." %}</p>
+      </div>
+      <div>
+        <h2>{% translate "Visit" %}</h2>
+        <p><bdi>{{ restaurant.address }}</bdi><br>{% blocktranslate with opens=restaurant.opens|clock closes=restaurant.closes|clock %}Open daily, {{ opens }} to {{ closes }}{% endblocktranslate %}</p>
+      </div>
+      <div>
+        <h2>{% translate "Contact" %}</h2>
+        <p><a href="tel:{{ restaurant.phone|cut:' ' }}" dir="ltr">{{ restaurant.phone }}</a><br><a href="mailto:{{ restaurant.email }}">{{ restaurant.email }}</a></p>
+      </div>
+      <div>
+        <h2>{% translate "Your order" %}</h2>
+        <p><a href="{% url 'users:account' %}">{% translate "Orders and favourites" %}</a><br><a href="{% url 'book_table:find' %}">{% translate "Find a booking" %}</a></p>
+      </div>
+    </div>
+    <p class="wrap small">{% translate "A portfolio project. No real food, bookings or payments." %}</p>
+  </footer>
+
+  <section class="waiter" data-waiter data-url="{% url 'assistant:ask' %}" data-cart-url="{% url 'orders:cart_update' 0 %}" aria-label="{% translate 'Ask the waiter' %}" hidden>
+    <button class="btn waiter-open" type="button" aria-expanded="false" aria-controls="waiter-panel" data-waiter-toggle><svg aria-hidden="true"><use href="#i-chat"/></svg><span>{% translate "Ask the waiter" %}</span></button>
+    <div class="waiter-panel" id="waiter-panel" hidden>
+      <div class="waiter-head"><strong>{% translate "Ask the waiter" %}</strong><button class="icon-btn" type="button" aria-label="{% translate 'Close' %}" data-waiter-close><svg><use href="#i-close"/></svg></button></div>
+      <div class="waiter-log" role="log" data-waiter-log>
+        <p class="say">{% translate "Hungry but undecided? Tell me what you like, what you avoid, or your budget." %}</p>
+        <div class="chips" data-waiter-ideas>
+          <button type="button">{% translate "Something vegetarian" %}</button>
+          <button type="button">{% translate "Spicy, under EGP 400" %}</button>
+          <button type="button">{% translate "How much is delivery?" %}</button>
+        </div>
+      </div>
+      <form class="waiter-form">{% csrf_token %}<input name="question" maxlength="400" required autocomplete="off" aria-label="{% translate 'Your question' %}" placeholder="{% translate 'I feel like salmon…' %}"><button class="btn small-btn">{% translate "Ask" %}</button></form>
+      {% if ai_on %}<p class="waiter-note">{% translate "Questions go to an AI service. Please leave out personal details." %}</p>{% endif %}
+    </div>
+  </section>
+</body>
+</html>

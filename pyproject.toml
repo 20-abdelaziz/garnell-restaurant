@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 100
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S", "SIM", "C4"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests.py" = ["S105", "S106", "S311"]
+"menu/management/commands/seed_demo.py" = ["S311"]

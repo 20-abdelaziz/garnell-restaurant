@@ -1,0 +1,7 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=user.get_username %}Hi {{ name }},
+
+Someone asked to reset the password for this account. Choose a new one here:{% endblocktranslate %}
+
+{{ protocol }}://{{ domain }}{% url 'users:reset_confirm' uidb64=uid token=token %}
+
+{% translate "If it wasn't you, ignore this email and nothing changes." %}{% endautoescape %}

@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% load i18n l10n site %}
+{% block title %}{% translate "Checkout" %}{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1>{% translate "Checkout" %}</h1>
+  {% if not kitchen_open %}<p class="notice">{% blocktranslate with time=restaurant.opens|clock %}The kitchen is closed right now. Order anyway and we'll start when we open at {{ time }}.{% endblocktranslate %}</p>{% endif %}
+  {# The scripts read these as numbers, so they must not get a decimal comma. #}
+  <form method="post" class="two side" data-checkout data-subtotal="{{ cart.subtotal|unlocalize }}" data-fee="{{ delivery_fee|unlocalize }}">
+    {% csrf_token %}
+    <div class="panel">
+      {{ form.non_field_errors }}
+      {% for field in form %}{% include "partials/field.html" %}{% endfor %}
+    </div>
+    <aside class="panel">
+      <h2>{% translate "Your order" %}</h2>
+      <ul class="plain">{% for line in cart.lines %}<li class="sum"><span>{{ line.quantity }} × {{ line.dish.label }}</span><span>{{ line.total|money }}</span></li>{% endfor %}</ul>
+      <p class="sum"><span>{% translate "Subtotal" %}</span><span>{{ cart.subtotal|money }}</span></p>
+      <p class="sum"><span>{% translate "Delivery" %}</span><span data-fee-text>{% if fulfilment == "pickup" or not delivery_fee %}{% translate "Free" %}{% else %}{{ delivery_fee|money }}{% endif %}</span></p>
+      <p class="sum total"><span>{% translate "Total" %}</span><strong data-total>{% if fulfilment == "pickup" %}{{ cart.subtotal|money }}{% else %}{{ total_delivery|money }}{% endif %}</strong></p>
+      <button class="btn wide">{% translate "Place order" %}</button>
+      <p class="muted">{% translate "You pay when you get your food." %}</p>
+    </aside>
+  </form>
+</section>
+{% endblock %}

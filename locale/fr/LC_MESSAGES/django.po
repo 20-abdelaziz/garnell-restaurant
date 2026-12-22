@@ -1,0 +1,1549 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Garnell\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 18:57+0200\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: .\assistant\views.py:24
+msgid "Write a question of up to 400 characters."
+msgstr "Écrivez une question de 400 caractères maximum."
+
+#: .\assistant\waiter.py:211
+#, python-format
+msgid "We're open every day from %(opens)s to %(closes)s."
+msgstr "Nous sommes ouverts tous les jours de %(opens)s à %(closes)s."
+
+#: .\assistant\waiter.py:217
+#, python-format
+msgid "Delivery is %(fee)s, and free from %(free)s."
+msgstr "La livraison coûte %(fee)s, gratuite dès %(free)s."
+
+#: .\assistant\waiter.py:225
+msgid "You can pick a day and see the free tables on the booking page."
+msgstr "Choisissez un jour sur la page de réservation pour voir les tables libres."
+
+#: .\assistant\waiter.py:254
+msgid "I can help you pick a dish. Try an ingredient, a price, “vegetarian” or “spicy”."
+msgstr ""
+"Je peux vous aider à choisir. Essayez un ingrédient, un prix, « végétarien » ou « épicé »."
+
+#: .\assistant\waiter.py:259
+msgid "Nothing on the menu matches all of that. Try asking for less at once."
+msgstr "Rien au menu ne réunit tout cela. Essayez avec moins de critères."
+
+#: .\assistant\waiter.py:260
+msgid "These could be a good fit:"
+msgstr "Voici ce qui pourrait vous plaire :"
+
+#: .\book_table\forms.py:15 .\orders\forms.py:11
+msgid "Phone"
+msgstr "Téléphone"
+
+#: .\book_table\forms.py:29
+msgid "Birthday, high chair, allergies…"
+msgstr "Anniversaire, chaise haute, allergies…"
+
+#: .\book_table\forms.py:31 .\orders\forms.py:30
+msgid "Notes (optional)"
+msgstr "Remarques (facultatif)"
+
+#: .\book_table\forms.py:32
+msgid "Pick a time."
+msgstr "Choisissez une heure."
+
+#: .\book_table\forms.py:40
+msgid "Guests"
+msgstr "Personnes"
+
+#: .\book_table\forms.py:43 .\book_table\templates\book_table\detail.html:9
+#: .\dashboard\templates\dashboard\overview.html:38 .\users\templates\users\account.html:12
+#, python-format
+msgid "%(n)s guest"
+msgid_plural "%(n)s guests"
+msgstr[0] "%(n)s personne"
+msgstr[1] "%(n)s personnes"
+
+#: .\book_table\forms.py:52
+msgid "That date has already passed."
+msgstr "Cette date est déjà passée."
+
+#: .\book_table\forms.py:54
+#, python-format
+msgid "We take bookings up to %(date)s."
+msgstr "Nous prenons les réservations jusqu'au %(date)s."
+
+#: .\book_table\forms.py:63
+msgid "Pick one of the listed times."
+msgstr "Choisissez une des heures proposées."
+
+#: .\book_table\forms.py:65
+msgid "That time is no longer available for your party."
+msgstr "Cette heure n'est plus disponible pour votre groupe."
+
+#: .\book_table\forms.py:76
+msgid "That's more than we can book online."
+msgstr "C'est plus que ce que nous pouvons réserver en ligne."
+
+#: .\book_table\forms.py:81 .\book_table\templates\book_table\detail.html:11
+msgid "Booking code"
+msgstr "Code de réservation"
+
+#: .\book_table\forms.py:82 .\users\forms.py:22 .\users\forms.py:39
+msgid "Email"
+msgstr "E-mail"
+
+#: .\book_table\models.py:23
+msgid "Confirmed"
+msgstr "Confirmée"
+
+#: .\book_table\models.py:24 .\orders\models.py:26
+msgid "Cancelled"
+msgstr "Annulée"
+
+#: .\book_table\models.py:34 .\orders\models.py:45
+msgid "full name"
+msgstr "nom complet"
+
+#: .\book_table\models.py:35 .\core\models.py:143 .\orders\models.py:46
+msgid "email"
+msgstr "e-mail"
+
+#: .\book_table\models.py:37
+msgid "date"
+msgstr "date"
+
+#: .\book_table\models.py:38
+msgid "time"
+msgstr "heure"
+
+#: .\book_table\models.py:39
+msgid "guests"
+msgstr "personnes"
+
+#: .\book_table\templates\book_table\book.html:3 .\book_table\templates\book_table\book.html:7
+#: .\core\templates\core\home.html:13 .\templates\layout.html:34
+#: .\users\templates\users\account.html:12
+msgid "Book a table"
+msgstr "Réserver une table"
+
+#: .\book_table\templates\book_table\book.html:8
+#, python-format
+msgid "Your table is yours for %(minutes)s minutes."
+msgstr "La table est à vous pendant %(minutes)s minutes."
+
+#: .\book_table\templates\book_table\book.html:16
+msgid "Time"
+msgstr "Heure"
+
+#: .\book_table\templates\book_table\book.html:18 .\core\context_processors.py:37
+msgid "Pick a valid date to see times."
+msgstr "Choisissez une date valide pour voir les heures."
+
+#: .\book_table\templates\book_table\book.html:28
+msgid "Book table"
+msgstr "Réserver"
+
+#: .\book_table\templates\book_table\book.html:32
+msgid "Good to know"
+msgstr "Bon à savoir"
+
+#: .\book_table\templates\book_table\book.html:33
+#, python-format
+msgid "Open daily from %(opens)s to %(closes)s. The last table is at %(last)s."
+msgstr "Ouvert tous les jours de %(opens)s à %(closes)s. Dernière table à %(last)s."
+
+#: .\book_table\templates\book_table\book.html:34
+#, python-format
+msgid "Online booking is for up to %(n)s guests."
+msgstr "La réservation en ligne va jusqu'à %(n)s personnes."
+
+#: .\book_table\templates\book_table\book.html:34
+msgid "Write to us for a bigger group"
+msgstr "Écrivez-nous pour un groupe plus grand"
+
+#: .\book_table\templates\book_table\book.html:35
+msgid "Already booked?"
+msgstr "Déjà réservé ?"
+
+#: .\book_table\templates\book_table\book.html:35 .\book_table\templates\book_table\find.html:6
+msgid "Find your booking"
+msgstr "Retrouver votre réservation"
+
+#: .\book_table\templates\book_table\detail.html:3
+msgid "Your booking"
+msgstr "Votre réservation"
+
+#: .\book_table\templates\book_table\detail.html:6
+msgid "Booking cancelled"
+msgstr "Réservation annulée"
+
+#: .\book_table\templates\book_table\detail.html:6
+msgid "Your table is booked"
+msgstr "Votre table est réservée"
+
+#: .\book_table\templates\book_table\detail.html:6
+msgid "Past booking"
+msgstr "Réservation passée"
+
+#: .\book_table\templates\book_table\detail.html:8
+#, python-format
+msgid "%(start)s to %(end)s"
+msgstr "de %(start)s à %(end)s"
+
+#: .\book_table\templates\book_table\detail.html:10 .\orders\templates\orders\detail.html:23
+msgid "Note"
+msgstr "Remarque"
+
+#: .\book_table\templates\book_table\detail.html:14
+msgid "Keep the code: with your email, it lets you find or cancel this booking."
+msgstr "Gardez ce code : avec votre e-mail, il permet de retrouver ou d'annuler la réservation."
+
+#: .\book_table\templates\book_table\detail.html:15
+msgid "Cancel this booking?"
+msgstr "Annuler cette réservation ?"
+
+#: .\book_table\templates\book_table\detail.html:15
+msgid "Cancel booking"
+msgstr "Annuler la réservation"
+
+#: .\book_table\templates\book_table\detail.html:16
+msgid "Book again"
+msgstr "Réserver à nouveau"
+
+#: .\book_table\templates\book_table\find.html:3 .\book_table\templates\book_table\find.html:7
+#: .\templates\layout.html:75
+msgid "Find a booking"
+msgstr "Retrouver une réservation"
+
+#: .\book_table\views.py:34
+msgid "Your table is booked."
+msgstr "Votre table est réservée."
+
+#: .\book_table\views.py:50
+#, python-format
+msgid "Your table at %(restaurant)s, %(date)s"
+msgstr "Votre table chez %(restaurant)s, %(date)s"
+
+#: .\book_table\views.py:53
+#, python-format
+msgid ""
+"Hi %(name)s,\n"
+"\n"
+"Your table is booked.\n"
+"\n"
+"%(date)s, %(time)s\n"
+"Guests: %(guests)s\n"
+"Booking code: %(code)s\n"
+"View or cancel: %(url)s\n"
+msgstr ""
+"Bonjour %(name)s,\n"
+"\n"
+"Votre table est réservée.\n"
+"\n"
+"%(date)s, %(time)s\n"
+"Personnes : %(guests)s\n"
+"Code de réservation : %(code)s\n"
+"Voir ou annuler : %(url)s\n"
+
+#: .\book_table\views.py:100
+msgid "No booking matches that code and email."
+msgstr "Aucune réservation ne correspond à ce code et à cet e-mail."
+
+#: .\book_table\views.py:119
+msgid "Your booking is cancelled."
+msgstr "Votre réservation est annulée."
+
+#: .\book_table\views.py:121
+msgid "This booking can't be cancelled any more."
+msgstr "Cette réservation ne peut plus être annulée."
+
+#: .\core\context_processors.py:33
+msgid "That didn't work. Please try again."
+msgstr "Cela n'a pas fonctionné. Réessayez."
+
+#: .\core\context_processors.py:34
+msgid "Couldn't update the menu. Please try again."
+msgstr "Impossible de mettre à jour le menu. Réessayez."
+
+#: .\core\context_processors.py:35 .\core\formatting.py:14
+#, python-format
+msgid "EGP %(amount)s"
+msgstr "%(amount)s EGP"
+
+#: .\core\context_processors.py:36 .\orders\templates\orders\checkout.html:19
+#: .\orders\templates\orders\detail.html:16
+msgid "Free"
+msgstr "Gratuit"
+
+#: .\core\context_processors.py:38
+msgid "We don't take bookings for that date."
+msgstr "Nous ne prenons pas de réservation à cette date."
+
+#: .\core\context_processors.py:39
+msgid "No free tables that day for your group. Try another date."
+msgstr "Aucune table libre ce jour-là pour votre groupe. Essayez une autre date."
+
+#: .\core\context_processors.py:40
+msgid "Couldn't load times. Check your connection and try again."
+msgstr "Impossible de charger les heures. Vérifiez votre connexion et réessayez."
+
+#: .\core\context_processors.py:41 .\menu\templates\menu\_card.html:18
+msgid "Add"
+msgstr "Ajouter"
+
+#: .\core\context_processors.py:42
+msgid "Written by AI, so it can be wrong. Check allergies with us."
+msgstr "Écrit par une IA, donc parfois inexact. Vérifiez les allergies avec nous."
+
+#: .\core\context_processors.py:43
+msgid "Automatic answer from our menu."
+msgstr "Réponse automatique tirée de notre menu."
+
+#: .\core\context_processors.py:44
+msgid "Looking at the menu…"
+msgstr "Je regarde le menu…"
+
+#: .\core\models.py:74
+msgid "Opening, last seating and closing times must be in order."
+msgstr "L'ouverture, la dernière table et la fermeture doivent se suivre."
+
+#: .\core\models.py:76
+msgid "The largest party can't be bigger than the room."
+msgstr "Le plus grand groupe ne peut pas dépasser la capacité de la salle."
+
+#: .\core\models.py:142
+msgid "name"
+msgstr "nom"
+
+#: .\core\models.py:144
+msgid "subject"
+msgstr "sujet"
+
+#: .\core\models.py:145
+msgid "message"
+msgstr "message"
+
+#: .\core\templates\core\about.html:3 .\templates\layout.html:35
+msgid "About"
+msgstr "À propos"
+
+#: .\core\templates\core\about.html:8
+msgid "Hand-picked fish meets the art of sushi"
+msgstr "Le poisson bien choisi rencontre l'art du sushi"
+
+#: .\core\templates\core\about.html:9
+#, python-format
+msgid ""
+"%(name)s brings together traditional sushi and the bright, build-your-own spirit of Hawaiian "
+"poke. Everything is sliced, rolled and seasoned after you order it."
+msgstr ""
+"%(name)s réunit le sushi traditionnel et l'esprit coloré du poke hawaïen. Tout est tranché, "
+"roulé et assaisonné après votre commande."
+
+#: .\core\templates\core\about.html:11 .\core\templates\core\home.html:49
+msgid "Poke bowl with salmon, edamame and avocado"
+msgstr "Poke bowl au saumon, edamame et avocat"
+
+#: .\core\templates\core\about.html:16
+msgid "dishes on the menu"
+msgstr "plats au menu"
+
+#: .\core\templates\core\about.html:17
+msgid "seats in the room"
+msgstr "places en salle"
+
+#: .\core\templates\core\about.html:18
+msgid "days a week"
+msgstr "jours par semaine"
+
+#: .\core\templates\core\about.html:23
+msgid "How we work"
+msgstr "Notre façon de faire"
+
+#: .\core\templates\core\about.html:25
+msgid "Made to order"
+msgstr "Préparé à la commande"
+
+#: .\core\templates\core\about.html:25
+msgid "Rolls are never cut ahead of time. Follow your order live, from the kitchen to your door."
+msgstr ""
+"Les rolls ne sont jamais coupés à l'avance. Suivez votre commande en direct, de la cuisine à "
+"votre porte."
+
+#: .\core\templates\core\about.html:26
+msgid "Clear about ingredients"
+msgstr "Clair sur les ingrédients"
+
+#: .\core\templates\core\about.html:26
+msgid ""
+"Every dish says if it's vegetarian, spicy or contains raw fish, and you can filter the menu by "
+"it."
+msgstr ""
+"Chaque plat indique s'il est végétarien, épicé ou contient du poisson cru, et vous pouvez "
+"filtrer le menu."
+
+#: .\core\templates\core\about.html:27
+msgid "Reviews you can trust"
+msgstr "Des avis fiables"
+
+#: .\core\templates\core\about.html:27
+msgid "Only guests who received a dish can review it."
+msgstr "Seuls les clients qui ont reçu un plat peuvent le noter."
+
+#: .\core\templates\core\about.html:29 .\orders\templates\orders\cart.html:33
+#: .\templates\404.html:4 .\users\templates\users\account.html:10
+msgid "See the menu"
+msgstr "Voir le menu"
+
+#: .\core\templates\core\about.html:29 .\core\templates\core\contact.html:7
+msgid "Get in touch"
+msgstr "Contactez-nous"
+
+#: .\core\templates\core\contact.html:3 .\templates\layout.html:36 .\templates\layout.html:70
+msgid "Contact"
+msgstr "Contact"
+
+#: .\core\templates\core\contact.html:8
+msgid "Questions, allergies, large groups: write to us and we'll answer by email."
+msgstr "Questions, allergies, grands groupes : écrivez-nous, nous répondrons par e-mail."
+
+#: .\core\templates\core\contact.html:13
+msgid "Send message"
+msgstr "Envoyer le message"
+
+#: .\core\templates\core\contact.html:18
+msgid "Quick answers"
+msgstr "Réponses rapides"
+
+#: .\core\templates\core\home.html:9
+msgid "Sushi rolled the moment you order"
+msgstr "Des sushis roulés dès que vous commandez"
+
+#: .\core\templates\core\home.html:10
+msgid ""
+"Fresh fish, warm rice and poke bowls built by hand. Have it delivered, pick it up, or take a "
+"seat with us."
+msgstr ""
+"Poisson frais, riz tiède et poke bowls préparés à la main. En livraison, à emporter ou à table "
+"avec nous."
+
+#: .\core\templates\core\home.html:12
+msgid "Order now"
+msgstr "Commander"
+
+#: .\core\templates\core\home.html:16
+msgid "Salmon nigiri wrapped in a band of nori"
+msgstr "Nigiri au saumon entouré d'une bande de nori"
+
+#: .\core\templates\core\home.html:21
+msgid "Dishes on the belt"
+msgstr "Plats sur le tapis roulant"
+
+#: .\core\templates\core\home.html:27
+msgid "Pause the belt"
+msgstr "Arrêter le tapis"
+
+#: .\core\templates\core\home.html:33
+msgid "Tonight's favourites"
+msgstr "Les favoris de ce soir"
+
+#: .\core\templates\core\home.html:33
+msgid "Full menu"
+msgstr "Tout le menu"
+
+#: .\core\templates\core\home.html:40
+msgid "What are you in the mood for?"
+msgstr "De quoi avez-vous envie ?"
+
+#: .\core\templates\core\home.html:42 .\menu\templates\menu\_results.html:1
+#, python-format
+msgid "%(n)s dish"
+msgid_plural "%(n)s dishes"
+msgstr[0] "%(n)s plat"
+msgstr[1] "%(n)s plats"
+
+#: .\core\templates\core\home.html:51
+msgid "Dinner for two, or twelve"
+msgstr "Un dîner à deux, ou à douze"
+
+#: .\core\templates\core\home.html:52
+msgid ""
+"Pick a date and see which tables are free right away. No account and no deposit needed, and you "
+"can cancel online."
+msgstr ""
+"Choisissez une date et voyez aussitôt les tables libres. Sans compte ni acompte, et annulable en"
+" ligne."
+
+#: .\core\templates\core\home.html:53
+msgid "Find a table"
+msgstr "Trouver une table"
+
+#: .\core\validators.py:5
+msgid "Enter a valid phone number, for example +20 100 000 0000."
+msgstr "Saisissez un numéro valide, par exemple +20 100 000 0000."
+
+#: .\core\views.py:43
+msgid "Thanks, your message is with our team."
+msgstr "Merci, votre message est entre les mains de notre équipe."
+
+#: .\dashboard\templates\dashboard\overview.html:3 .\dashboard\templates\dashboard\overview.html:6
+#: .\templates\layout.html:37
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: .\dashboard\templates\dashboard\overview.html:6
+msgid "Edit menu"
+msgstr "Modifier le menu"
+
+#: .\dashboard\templates\dashboard\overview.html:6
+msgid "All bookings"
+msgstr "Toutes les réservations"
+
+#: .\dashboard\templates\dashboard\overview.html:6
+msgid "Messages"
+msgstr "Messages"
+
+#: .\dashboard\templates\dashboard\overview.html:6
+msgid "Settings"
+msgstr "Paramètres"
+
+#: .\dashboard\templates\dashboard\overview.html:8
+msgid "sales today"
+msgstr "ventes du jour"
+
+#: .\dashboard\templates\dashboard\overview.html:8
+#: .\dashboard\templates\dashboard\overview.html:28
+#: .\dashboard\templates\dashboard\overview.html:31
+#, python-format
+msgid "%(n)s order"
+msgid_plural "%(n)s orders"
+msgstr[0] "%(n)s commande"
+msgstr[1] "%(n)s commandes"
+
+#: .\dashboard\templates\dashboard\overview.html:9
+msgid "orders in progress"
+msgstr "commandes en cours"
+
+#: .\dashboard\templates\dashboard\overview.html:10
+msgid "guests booked today"
+msgstr "personnes attendues aujourd'hui"
+
+#: .\dashboard\templates\dashboard\overview.html:11
+msgid "average order, last 14 days"
+msgstr "commande moyenne, 14 derniers jours"
+
+#: .\dashboard\templates\dashboard\overview.html:14
+msgid "Orders in progress"
+msgstr "Commandes en cours"
+
+#: .\dashboard\templates\dashboard\overview.html:17
+msgid "Order"
+msgstr "Commande"
+
+#: .\dashboard\templates\dashboard\overview.html:17
+msgid "Dishes"
+msgstr "Plats"
+
+#: .\dashboard\templates\dashboard\overview.html:17
+msgid "Customer"
+msgstr "Client"
+
+#: .\dashboard\templates\dashboard\overview.html:17 .\orders\templates\orders\checkout.html:20
+#: .\orders\templates\orders\detail.html:17
+msgid "Total"
+msgstr "Total"
+
+#: .\dashboard\templates\dashboard\overview.html:17
+msgid "Status"
+msgstr "Statut"
+
+#: .\dashboard\templates\dashboard\overview.html:17
+msgid "Move to"
+msgstr "Passer à"
+
+#: .\dashboard\templates\dashboard\overview.html:24
+msgid "Cancel"
+msgstr "Annuler"
+
+#: .\dashboard\templates\dashboard\overview.html:26
+msgid "Nothing cooking right now."
+msgstr "Rien en cuisine pour le moment."
+
+#: .\dashboard\templates\dashboard\overview.html:28
+msgid "Sales, last 14 days"
+msgstr "Ventes, 14 derniers jours"
+
+#: .\dashboard\templates\dashboard\overview.html:30
+msgid "Bar chart of daily sales. The same numbers are in the table below."
+msgstr "Histogramme des ventes par jour. Les mêmes chiffres sont dans le tableau ci-dessous."
+
+#: .\dashboard\templates\dashboard\overview.html:33
+msgid "See as a table"
+msgstr "Voir en tableau"
+
+#: .\dashboard\templates\dashboard\overview.html:33
+msgid "Day"
+msgstr "Jour"
+
+#: .\dashboard\templates\dashboard\overview.html:33 .\users\templates\users\account.html:9
+msgid "Orders"
+msgstr "Commandes"
+
+#: .\dashboard\templates\dashboard\overview.html:33
+msgid "Sales"
+msgstr "Ventes"
+
+#: .\dashboard\templates\dashboard\overview.html:34
+msgid "Sales show up here after the first order."
+msgstr "Les ventes s'affichent ici après la première commande."
+
+#: .\dashboard\templates\dashboard\overview.html:37
+msgid "Best sellers"
+msgstr "Meilleures ventes"
+
+#: .\dashboard\templates\dashboard\overview.html:37
+#, python-format
+msgid "%(n)s sold"
+msgstr "%(n)s vendus"
+
+#: .\dashboard\templates\dashboard\overview.html:37
+msgid "No sales yet."
+msgstr "Aucune vente pour l'instant."
+
+#: .\dashboard\templates\dashboard\overview.html:38
+msgid "Tables today"
+msgstr "Tables du jour"
+
+#: .\dashboard\templates\dashboard\overview.html:38
+msgid "No bookings today."
+msgstr "Aucune réservation aujourd'hui."
+
+#: .\dashboard\views.py:89
+#, python-format
+msgid "%(number)s: %(status)s"
+msgstr "%(number)s : %(status)s"
+
+#: .\dashboard\views.py:94
+#, python-format
+msgid "%(number)s can't move to that status."
+msgstr "%(number)s ne peut pas passer à ce statut."
+
+#: .\menu\forms.py:9
+msgid "Rating"
+msgstr "Note"
+
+#: .\menu\forms.py:12
+msgid "5 – Excellent"
+msgstr "5 – Excellent"
+
+#: .\menu\forms.py:13
+msgid "4 – Very good"
+msgstr "4 – Très bon"
+
+#: .\menu\forms.py:14
+msgid "3 – Good"
+msgstr "3 – Bon"
+
+#: .\menu\forms.py:15
+msgid "2 – Fair"
+msgstr "2 – Moyen"
+
+#: .\menu\forms.py:16
+msgid "1 – Poor"
+msgstr "1 – Mauvais"
+
+#: .\menu\models.py:177
+msgid "rating"
+msgstr "note"
+
+#: .\menu\models.py:179
+msgid "comment"
+msgstr "commentaire"
+
+#: .\menu\templates\menu\_card.html:6
+#, python-format
+msgid "Favourite %(dish)s"
+msgstr "Mettre %(dish)s en favori"
+
+#: .\menu\templates\menu\_card.html:18
+#, python-format
+msgid "Add %(dish)s to cart"
+msgstr "Ajouter %(dish)s au panier"
+
+#: .\menu\templates\menu\_card.html:20
+msgid "Sold out"
+msgstr "Épuisé"
+
+#: .\menu\templates\menu\_results.html:5
+msgid "Nothing matches that"
+msgstr "Aucun résultat"
+
+#: .\menu\templates\menu\_results.html:5
+msgid "Try another word or fewer filters."
+msgstr "Essayez un autre mot ou moins de filtres."
+
+#: .\menu\templates\menu\_results.html:5
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: .\menu\templates\menu\_tags.html:3 .\menu\views.py:25
+msgid "Vegetarian"
+msgstr "Végétarien"
+
+#: .\menu\templates\menu\_tags.html:4
+msgid "Spicy"
+msgstr "Épicé"
+
+#: .\menu\templates\menu\_tags.html:5
+msgid "Raw fish"
+msgstr "Poisson cru"
+
+#: .\menu\templates\menu\detail.html:7 .\menu\templates\menu\list.html:3
+#: .\menu\templates\menu\list.html:6 .\templates\layout.html:33 .\templates\layout.html:48
+msgid "Menu"
+msgstr "Menu"
+
+#: .\menu\templates\menu\detail.html:18 .\orders\templates\orders\cart.html:16
+msgid "One fewer"
+msgstr "Un de moins"
+
+#: .\menu\templates\menu\detail.html:18 .\orders\templates\orders\cart.html:16
+msgid "Quantity"
+msgstr "Quantité"
+
+#: .\menu\templates\menu\detail.html:18 .\orders\templates\orders\cart.html:16
+msgid "One more"
+msgstr "Un de plus"
+
+#: .\menu\templates\menu\detail.html:19
+msgid "Add to cart"
+msgstr "Ajouter au panier"
+
+#: .\menu\templates\menu\detail.html:21
+msgid "Sold out today. Check back tomorrow."
+msgstr "Épuisé aujourd'hui. Revenez demain."
+
+#: .\menu\templates\menu\detail.html:24
+msgid "Favourite"
+msgstr "Favori"
+
+#: .\menu\templates\menu\detail.html:32
+msgid "Often ordered together"
+msgstr "Souvent commandés ensemble"
+
+#: .\menu\templates\menu\detail.html:36
+msgid "Reviews"
+msgstr "Avis"
+
+#: .\menu\templates\menu\detail.html:40
+#, python-format
+msgid "%(n)s out of 5"
+msgstr "%(n)s sur 5"
+
+#: .\menu\templates\menu\detail.html:41
+msgid "No reviews yet."
+msgstr "Aucun avis pour l'instant."
+
+#: .\menu\templates\menu\detail.html:44
+msgid "Edit your review"
+msgstr "Modifier votre avis"
+
+#: .\menu\templates\menu\detail.html:44
+msgid "How was it?"
+msgstr "C'était comment ?"
+
+#: .\menu\templates\menu\detail.html:45
+msgid "Publish review"
+msgstr "Publier l'avis"
+
+#: .\menu\templates\menu\detail.html:46 .\menu\views.py:112
+msgid "You can review a dish once an order with it is completed."
+msgstr "Vous pourrez noter un plat une fois une commande le contenant terminée."
+
+#: .\menu\templates\menu\detail.html:46 .\templates\layout.html:46
+#: .\users\templates\users\form.html:9 .\users\templates\users\login.html:3
+#: .\users\templates\users\login.html:6 .\users\templates\users\login.html:9
+msgid "Log in"
+msgstr "Se connecter"
+
+#: .\menu\templates\menu\detail.html:51
+#, python-format
+msgid "More from %(category)s"
+msgstr "Dans la même catégorie : %(category)s"
+
+#: .\menu\templates\menu\list.html:9
+msgid "Search salmon, ramen, avocado…"
+msgstr "Saumon, ramen, avocat…"
+
+#: .\menu\templates\menu\list.html:9
+msgid "Search the menu"
+msgstr "Rechercher dans le menu"
+
+#: .\menu\templates\menu\list.html:10
+msgid "Sort by"
+msgstr "Trier par"
+
+#: .\menu\templates\menu\list.html:12
+msgid "Category"
+msgstr "Catégorie"
+
+#: .\menu\templates\menu\list.html:13
+msgid "All"
+msgstr "Tout"
+
+#: .\menu\templates\menu\list.html:16
+msgid "Diet"
+msgstr "Régime"
+
+#: .\menu\templates\menu\list.html:19
+msgid "Apply"
+msgstr "Appliquer"
+
+#: .\menu\views.py:19
+msgid "Menu order"
+msgstr "Ordre du menu"
+
+#: .\menu\views.py:20
+msgid "Price: low to high"
+msgstr "Prix croissant"
+
+#: .\menu\views.py:21
+msgid "Price: high to low"
+msgstr "Prix décroissant"
+
+#: .\menu\views.py:22
+msgid "Top rated"
+msgstr "Mieux notés"
+
+#: .\menu\views.py:26
+msgid "No raw fish"
+msgstr "Sans poisson cru"
+
+#: .\menu\views.py:27
+msgid "Not spicy"
+msgstr "Non épicé"
+
+#: .\menu\views.py:118
+msgid "Your review is published."
+msgstr "Votre avis est publié."
+
+#: .\menu\views.py:127
+msgid "Log in to save favourites."
+msgstr "Connectez-vous pour enregistrer vos favoris."
+
+#: .\orders\forms.py:26
+msgid "Allergies, door code…"
+msgstr "Allergies, code d'entrée…"
+
+#: .\orders\forms.py:29
+msgid "How would you like it?"
+msgstr "Comment souhaitez-vous la recevoir ?"
+
+#: .\orders\forms.py:38
+msgid "We need an address to deliver to."
+msgstr "Il nous faut une adresse de livraison."
+
+#: .\orders\models.py:14 .\orders\templates\orders\checkout.html:19
+#: .\orders\templates\orders\detail.html:16
+msgid "Delivery"
+msgstr "Livraison"
+
+#: .\orders\models.py:15
+msgid "Pickup"
+msgstr "À emporter"
+
+#: .\orders\models.py:18
+msgid "Cash"
+msgstr "Espèces"
+
+#: .\orders\models.py:19
+msgid "Card on arrival"
+msgstr "Carte à la réception"
+
+#: .\orders\models.py:22
+msgid "Received"
+msgstr "Reçue"
+
+#: .\orders\models.py:23
+msgid "Preparing"
+msgstr "En préparation"
+
+#: .\orders\models.py:24
+msgid "Ready"
+msgstr "Prête"
+
+#: .\orders\models.py:25
+msgid "Completed"
+msgstr "Terminée"
+
+#: .\orders\models.py:47
+msgid "phone"
+msgstr "téléphone"
+
+#: .\orders\models.py:51
+msgid "address"
+msgstr "adresse"
+
+#: .\orders\models.py:53
+msgid "payment"
+msgstr "paiement"
+
+#: .\orders\services.py:37
+#, python-format
+msgid "Your %(restaurant)s order %(number)s"
+msgstr "Votre commande %(number)s chez %(restaurant)s"
+
+#: .\orders\services.py:40
+#, python-format
+msgid ""
+"Hi %(name)s,\n"
+"\n"
+"We received your order.\n"
+"\n"
+"%(lines)s\n"
+"\n"
+"Total: %(total)s\n"
+"Follow it here: %(url)s\n"
+msgstr ""
+"Bonjour %(name)s,\n"
+"\n"
+"Nous avons bien reçu votre commande.\n"
+"\n"
+"%(lines)s\n"
+"\n"
+"Total : %(total)s\n"
+"Suivez-la ici : %(url)s\n"
+
+#: .\orders\templates\orders\cart.html:3 .\templates\layout.html:47
+msgid "Cart"
+msgstr "Panier"
+
+#: .\orders\templates\orders\cart.html:6
+msgid "Your cart"
+msgstr "Votre panier"
+
+#: .\orders\templates\orders\cart.html:13
+#, python-format
+msgid "%(price)s each"
+msgstr "%(price)s pièce"
+
+#: .\orders\templates\orders\cart.html:17
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: .\orders\templates\orders\cart.html:20
+msgid "Remove"
+msgstr "Retirer"
+
+#: .\orders\templates\orders\cart.html:25 .\orders\templates\orders\checkout.html:18
+#: .\orders\templates\orders\detail.html:15
+msgid "Subtotal"
+msgstr "Sous-total"
+
+#: .\orders\templates\orders\cart.html:26
+#, python-format
+msgid "Delivery is %(fee)s, free from %(free)s. Pickup is free."
+msgstr "Livraison %(fee)s, gratuite dès %(free)s. Retrait gratuit."
+
+#: .\orders\templates\orders\cart.html:27
+msgid "Go to checkout"
+msgstr "Passer la commande"
+
+#: .\orders\templates\orders\cart.html:28
+msgid "Add more dishes"
+msgstr "Ajouter d'autres plats"
+
+#: .\orders\templates\orders\cart.html:31
+msgid "Goes well with your order"
+msgstr "Va bien avec votre commande"
+
+#: .\orders\templates\orders\cart.html:33
+msgid "Nothing here yet"
+msgstr "Rien ici pour l'instant"
+
+#: .\orders\templates\orders\cart.html:33
+msgid "Add a roll or two and they'll wait for you here."
+msgstr "Ajoutez un roll ou deux, ils vous attendront ici."
+
+#: .\orders\templates\orders\checkout.html:3 .\orders\templates\orders\checkout.html:6
+msgid "Checkout"
+msgstr "Commande"
+
+#: .\orders\templates\orders\checkout.html:7
+#, python-format
+msgid "The kitchen is closed right now. Order anyway and we'll start when we open at %(time)s."
+msgstr "La cuisine est fermée. Commandez quand même, nous commencerons à l'ouverture à %(time)s."
+
+#: .\orders\templates\orders\checkout.html:16 .\templates\layout.html:74
+msgid "Your order"
+msgstr "Votre commande"
+
+#: .\orders\templates\orders\checkout.html:21
+msgid "Place order"
+msgstr "Confirmer la commande"
+
+#: .\orders\templates\orders\checkout.html:22
+msgid "You pay when you get your food."
+msgstr "Vous payez en recevant votre repas."
+
+#: .\orders\templates\orders\detail.html:3 .\orders\templates\orders\detail.html:6
+#, python-format
+msgid "Order %(number)s"
+msgstr "Commande %(number)s"
+
+#: .\orders\templates\orders\detail.html:7
+msgid "This order was cancelled."
+msgstr "Cette commande a été annulée."
+
+#: .\orders\templates\orders\detail.html:10
+msgid "This page updates by itself. Save its link to come back to it."
+msgstr "Cette page se met à jour toute seule. Gardez son lien pour y revenir."
+
+#: .\orders\templates\orders\detail.html:22
+msgid "Payment"
+msgstr "Paiement"
+
+#: .\orders\templates\orders\detail.html:24
+msgid "Cancel this order?"
+msgstr "Annuler cette commande ?"
+
+#: .\orders\templates\orders\detail.html:24
+msgid "Cancel order"
+msgstr "Annuler la commande"
+
+#: .\orders\templates\orders\detail.html:25
+msgid "Order this again"
+msgstr "Commander à nouveau"
+
+#: .\orders\views.py:27
+msgid "Some dishes just sold out, so we removed them from your cart."
+msgstr "Certains plats viennent d'être épuisés, nous les avons retirés du panier."
+
+#: .\orders\views.py:54
+msgid "Enter a valid quantity."
+msgstr "Saisissez une quantité valide."
+
+#: .\orders\views.py:56
+#, python-format
+msgid "%(dish)s is sold out right now."
+msgstr "%(dish)s est épuisé pour le moment."
+
+#: .\orders\views.py:64
+#, python-format
+msgid "%(dish)s added to your cart."
+msgstr "%(dish)s ajouté au panier."
+
+#: .\orders\views.py:68
+msgid "Cart updated."
+msgstr "Panier mis à jour."
+
+#: .\orders\views.py:68
+#, python-format
+msgid "%(dish)s removed."
+msgstr "%(dish)s retiré."
+
+#: .\orders\views.py:97
+#, python-format
+msgid "Order %(number)s received. Thank you!"
+msgstr "Commande %(number)s reçue. Merci !"
+
+#: .\orders\views.py:142
+#, python-format
+msgid "Order %(number)s is cancelled."
+msgstr "La commande %(number)s est annulée."
+
+#: .\orders\views.py:145
+msgid "The kitchen has already started, so this order can't be cancelled."
+msgstr "La cuisine a déjà commencé, cette commande ne peut plus être annulée."
+
+#: .\orders\views.py:162
+msgid "Some dishes from that order aren't available today."
+msgstr "Certains plats de cette commande ne sont pas disponibles aujourd'hui."
+
+#: .\security\forms.py:9 .\users\forms.py:41
+msgid "Current password"
+msgstr "Mot de passe actuel"
+
+#: .\security\forms.py:21 .\users\forms.py:57
+msgid "That isn't your current password."
+msgstr "Ce n'est pas votre mot de passe actuel."
+
+#: .\security\forms.py:27
+msgid "Verification code"
+msgstr "Code de vérification"
+
+#: .\security\models.py:18
+msgid "Logged in"
+msgstr "Connexion"
+
+#: .\security\models.py:19
+msgid "Wrong password"
+msgstr "Mot de passe erroné"
+
+#: .\security\models.py:20
+msgid "Login blocked after too many attempts"
+msgstr "Connexion bloquée après trop de tentatives"
+
+#: .\security\models.py:21
+msgid "Wrong verification code"
+msgstr "Code de vérification erroné"
+
+#: .\security\models.py:22
+msgid "Password changed"
+msgstr "Mot de passe modifié"
+
+#: .\security\models.py:23
+msgid "Email changed"
+msgstr "E-mail modifié"
+
+#: .\security\models.py:24
+msgid "Two-step login turned on"
+msgstr "Connexion en deux étapes activée"
+
+#: .\security\models.py:25
+msgid "Two-step login turned off"
+msgstr "Connexion en deux étapes désactivée"
+
+#: .\security\models.py:26
+msgid "Recovery code used"
+msgstr "Code de secours utilisé"
+
+#: .\security\models.py:27
+msgid "Signed out of other devices"
+msgstr "Déconnexion des autres appareils"
+
+#: .\security\templates\security\overview.html:3 .\security\templates\security\overview.html:7
+#: .\users\templates\users\account.html:7
+msgid "Security"
+msgstr "Sécurité"
+
+#: .\security\templates\security\overview.html:6 .\templates\layout.html:46
+#: .\users\templates\users\account.html:3
+msgid "Your account"
+msgstr "Votre compte"
+
+#: .\security\templates\security\overview.html:9 .\security\templates\security\setup.html:3
+#: .\security\templates\security\setup.html:6
+msgid "Two-step login"
+msgstr "Connexion en deux étapes"
+
+#: .\security\templates\security\overview.html:9
+msgid "On. Logging in needs a code from your app."
+msgstr "Activée. La connexion demande un code de votre application."
+
+#: .\security\templates\security\overview.html:9
+msgid "Off. Add a code from your phone, so a stolen password isn't enough."
+msgstr "Désactivée. Ajoutez un code de votre téléphone : un mot de passe volé ne suffira plus."
+
+#: .\security\templates\security\overview.html:10 .\security\views.py:147
+msgid "Turn off"
+msgstr "Désactiver"
+
+#: .\security\templates\security\overview.html:10 .\security\templates\security\setup.html:11
+msgid "Turn on"
+msgstr "Activer"
+
+#: .\security\templates\security\overview.html:11
+msgid "Password"
+msgstr "Mot de passe"
+
+#: .\security\templates\security\overview.html:11
+msgid "Changing it signs you out everywhere else."
+msgstr "Le changer vous déconnecte partout ailleurs."
+
+#: .\security\templates\security\overview.html:11 .\users\views.py:36
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+#: .\security\templates\security\overview.html:12
+msgid "Other devices"
+msgstr "Autres appareils"
+
+#: .\security\templates\security\overview.html:12
+msgid "Lost a phone, or used a shared computer?"
+msgstr "Téléphone perdu ou ordinateur partagé ?"
+
+#: .\security\templates\security\overview.html:12 .\security\views.py:164
+msgid "Sign out others"
+msgstr "Déconnecter les autres"
+
+#: .\security\templates\security\overview.html:14
+msgid "Recent activity"
+msgstr "Activité récente"
+
+#: .\security\templates\security\overview.html:16
+msgid "What"
+msgstr "Quoi"
+
+#: .\security\templates\security\overview.html:16
+msgid "When"
+msgstr "Quand"
+
+#: .\security\templates\security\overview.html:16
+msgid "Address"
+msgstr "Adresse IP"
+
+#: .\security\templates\security\overview.html:16
+msgid "Device"
+msgstr "Appareil"
+
+#: .\security\templates\security\overview.html:17
+msgid "Nothing yet."
+msgstr "Rien pour l'instant."
+
+#: .\security\templates\security\recovery_codes.html:3
+msgid "Recovery codes"
+msgstr "Codes de secours"
+
+#: .\security\templates\security\recovery_codes.html:6
+msgid "Two-step login is on"
+msgstr "La connexion en deux étapes est activée"
+
+#: .\security\templates\security\recovery_codes.html:7
+msgid ""
+"Save these recovery codes somewhere safe. Each one gets you in once if you lose your phone, and "
+"we can't show them again."
+msgstr ""
+"Gardez ces codes de secours en lieu sûr. Chacun sert une fois si vous perdez votre téléphone, et"
+" nous ne pourrons plus les afficher."
+
+#: .\security\templates\security\recovery_codes.html:9
+msgid "I saved them"
+msgstr "Je les ai enregistrés"
+
+#: .\security\templates\security\setup.html:7
+msgid "Scan this with an authenticator app, then enter the code it shows."
+msgstr "Scannez ceci avec une application d'authentification, puis saisissez le code affiché."
+
+#: .\security\templates\security\setup.html:9
+msgid "QR code for your authenticator app"
+msgstr "QR code pour votre application d'authentification"
+
+#: .\security\templates\security\setup.html:10
+msgid "Can't scan it? Type this key into the app:"
+msgstr "Impossible de le scanner ? Saisissez cette clé dans l'application :"
+
+#: .\security\throttle.py:92 .\security\views.py:59 .\security\views.py:105
+#: .\security\views.py:135
+msgid "Too many attempts. Please wait a little and try again."
+msgstr "Trop de tentatives. Patientez un peu, puis réessayez."
+
+#: .\security\views.py:69 .\security\views.py:114
+msgid "That code isn't right. Try the newest one in your app."
+msgstr "Ce code n'est pas bon. Essayez le plus récent de votre application."
+
+#: .\security\views.py:75
+msgid "Check it's you"
+msgstr "Confirmez que c'est vous"
+
+#: .\security\views.py:77
+msgid "Enter the 6-digit code from your authenticator app, or one of your recovery codes."
+msgstr "Saisissez le code à 6 chiffres de votre application, ou un de vos codes de secours."
+
+#: .\security\views.py:79
+msgid "Verify"
+msgstr "Vérifier"
+
+#: .\security\views.py:145
+msgid "Turn off two-step login"
+msgstr "Désactiver la connexion en deux étapes"
+
+#: .\security\views.py:146
+msgid "Your account will be protected by your password alone."
+msgstr "Votre compte ne sera plus protégé que par votre mot de passe."
+
+#: .\security\views.py:152
+msgid "Two-step login is off."
+msgstr "La connexion en deux étapes est désactivée."
+
+#: .\security\views.py:162
+msgid "Sign out of other devices"
+msgstr "Déconnecter les autres appareils"
+
+#: .\security\views.py:163
+msgid "You stay logged in here. Everywhere else has to log in again."
+msgstr "Vous restez connecté ici. Partout ailleurs, il faudra se reconnecter."
+
+#: .\security\views.py:173
+msgid "All other devices are signed out."
+msgstr "Tous les autres appareils sont déconnectés."
+
+#: .\templates\403.html:3
+msgid "No access"
+msgstr "Accès refusé"
+
+#: .\templates\403.html:4
+msgid "You can't open this page"
+msgstr "Vous ne pouvez pas ouvrir cette page"
+
+#: .\templates\403.html:4
+msgid "It belongs to our staff or to another account."
+msgstr "Elle est réservée à notre équipe ou à un autre compte."
+
+#: .\templates\403.html:4 .\templates\429.html:4
+msgid "Back to the home page"
+msgstr "Retour à l'accueil"
+
+#: .\templates\404.html:3
+msgid "Page not found"
+msgstr "Page introuvable"
+
+#: .\templates\404.html:4
+msgid "That page isn't on the menu"
+msgstr "Cette page n'est pas au menu"
+
+#: .\templates\404.html:4
+msgid "The link may be old, or the dish may be gone."
+msgstr "Le lien est peut-être ancien, ou le plat a disparu."
+
+#: .\templates\429.html:3 .\templates\429.html:4
+msgid "Slow down a little"
+msgstr "Doucement"
+
+#: .\templates\layout.html:6
+msgid "Sushi & poke"
+msgstr "Sushis et pokes"
+
+#: .\templates\layout.html:7
+msgid "Fresh sushi, poke bowls and hot Japanese dishes. Order online or book a table."
+msgstr ""
+"Sushis frais, poke bowls et plats japonais chauds. Commandez en ligne ou réservez une table."
+
+#: .\templates\layout.html:26
+msgid "Skip to content"
+msgstr "Aller au contenu"
+
+#: .\templates\layout.html:31
+msgid "Main"
+msgstr "Principal"
+
+#: .\templates\layout.html:42
+msgid "Language"
+msgstr "Langue"
+
+#: .\templates\layout.html:45
+msgid "Switch between light and dark theme"
+msgstr "Basculer entre thème clair et sombre"
+
+#: .\templates\layout.html:63
+msgid "Sushi, poke and a warm bowl of ramen, made to order."
+msgstr "Sushis, pokes et un bol de ramen bien chaud, préparés à la commande."
+
+#: .\templates\layout.html:66
+msgid "Visit"
+msgstr "Nous trouver"
+
+#: .\templates\layout.html:67
+#, python-format
+msgid "Open daily, %(opens)s to %(closes)s"
+msgstr "Tous les jours, de %(opens)s à %(closes)s"
+
+#: .\templates\layout.html:75
+msgid "Orders and favourites"
+msgstr "Commandes et favoris"
+
+#: .\templates\layout.html:78
+msgid "A portfolio project. No real food, bookings or payments."
+msgstr "Un projet de portfolio. Ni plats, ni réservations, ni paiements réels."
+
+#: .\templates\layout.html:81 .\templates\layout.html:82 .\templates\layout.html:84
+msgid "Ask the waiter"
+msgstr "Demander au serveur"
+
+#: .\templates\layout.html:84
+msgid "Close"
+msgstr "Fermer"
+
+#: .\templates\layout.html:86
+msgid "Hungry but undecided? Tell me what you like, what you avoid, or your budget."
+msgstr "Faim mais indécis ? Dites-moi ce que vous aimez, ce que vous évitez ou votre budget."
+
+#: .\templates\layout.html:88
+msgid "Something vegetarian"
+msgstr "Un plat végétarien"
+
+#: .\templates\layout.html:89
+msgid "Spicy, under EGP 400"
+msgstr "Épicé, moins de 400 EGP"
+
+#: .\templates\layout.html:90
+msgid "How much is delivery?"
+msgstr "Combien coûte la livraison ?"
+
+#: .\templates\layout.html:93
+msgid "Your question"
+msgstr "Votre question"
+
+#: .\templates\layout.html:93
+msgid "I feel like salmon…"
+msgstr "J'ai envie de saumon…"
+
+#: .\templates\layout.html:93
+msgid "Ask"
+msgstr "Demander"
+
+#: .\templates\layout.html:94
+msgid "Questions go to an AI service. Please leave out personal details."
+msgstr "Les questions sont envoyées à un service d'IA. N'indiquez pas de données personnelles."
+
+#: .\users\forms.py:16
+msgid "An account with this email already exists."
+msgstr "Un compte existe déjà avec cet e-mail."
+
+#: .\users\forms.py:33
+msgid "Usernames can't contain @. Use the email field for your address."
+msgstr "Le nom d'utilisateur ne peut pas contenir @. Utilisez le champ e-mail pour votre adresse."
+
+#: .\users\forms.py:44
+msgid "Only needed when you change your email."
+msgstr "Nécessaire seulement si vous changez d'e-mail."
+
+#: .\users\forms.py:65
+msgid "Keep me logged in"
+msgstr "Rester connecté"
+
+#: .\users\forms.py:69
+msgid "Username or email"
+msgstr "Nom d'utilisateur ou e-mail"
+
+#: .\users\forms.py:77
+msgid "Too many attempts. Wait 15 minutes or reset your password."
+msgstr "Trop de tentatives. Attendez 15 minutes ou réinitialisez votre mot de passe."
+
+#: .\users\templates\users\account.html:6
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "Bonjour, %(name)s"
+
+#: .\users\templates\users\account.html:7
+msgid "Edit details"
+msgstr "Modifier mes informations"
+
+#: .\users\templates\users\account.html:7
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#: .\users\templates\users\account.html:10
+msgid "No orders yet."
+msgstr "Aucune commande pour l'instant."
+
+#: .\users\templates\users\account.html:11
+msgid "Bookings"
+msgstr "Réservations"
+
+#: .\users\templates\users\account.html:12
+msgid "Past"
+msgstr "Passée"
+
+#: .\users\templates\users\account.html:12
+msgid "No bookings yet."
+msgstr "Aucune réservation pour l'instant."
+
+#: .\users\templates\users\account.html:14
+msgid "Favourites"
+msgstr "Favoris"
+
+#: .\users\templates\users\account.html:15
+msgid "Tap the heart on a dish to keep it here."
+msgstr "Touchez le cœur d'un plat pour le garder ici."
+
+#: .\users\templates\users\form.html:9
+msgid "Already have an account?"
+msgstr "Déjà un compte ?"
+
+#: .\users\templates\users\login.html:10
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
+#: .\users\templates\users\login.html:11
+msgid "New here?"
+msgstr "Nouveau ici ?"
+
+#: .\users\templates\users\login.html:11 .\users\views.py:92
+msgid "Create an account"
+msgstr "Créer un compte"
+
+#: .\users\templates\users\reset_confirm.html:3 .\users\templates\users\reset_confirm.html:7
+msgid "Choose a new password"
+msgstr "Choisissez un nouveau mot de passe"
+
+#: .\users\templates\users\reset_confirm.html:8 .\users\views.py:37
+msgid "Save new password"
+msgstr "Enregistrer le nouveau mot de passe"
+
+#: .\users\templates\users\reset_confirm.html:10
+msgid "This link has expired"
+msgstr "Ce lien a expiré"
+
+#: .\users\templates\users\reset_confirm.html:10
+msgid "Reset links work once and for one hour."
+msgstr "Les liens fonctionnent une fois et pendant une heure."
+
+#: .\users\templates\users\reset_confirm.html:10
+msgid "Send a new link"
+msgstr "Envoyer un nouveau lien"
+
+#: .\users\templates\users\reset_email.txt:1
+#, python-format
+msgid ""
+"Hi %(name)s,\n"
+"\n"
+"Someone asked to reset the password for this account. Choose a new one here:"
+msgstr ""
+"Bonjour %(name)s,\n"
+"\n"
+"Quelqu'un a demandé à réinitialiser le mot de passe de ce compte. Choisissez-en un nouveau ici :"
+
+#: .\users\templates\users\reset_email.txt:7
+msgid "If it wasn't you, ignore this email and nothing changes."
+msgstr "Si ce n'était pas vous, ignorez cet e-mail et rien ne changera."
+
+#: .\users\templates\users\reset_subject.txt:1 .\users\views.py:53
+msgid "Reset your password"
+msgstr "Réinitialiser votre mot de passe"
+
+#: .\users\views.py:43 .\users\views.py:74
+msgid "Your new password is saved."
+msgstr "Votre nouveau mot de passe est enregistré."
+
+#: .\users\views.py:54
+msgid "Enter your email and we'll send you a link to choose a new one."
+msgstr "Saisissez votre e-mail et nous vous enverrons un lien pour en choisir un nouveau."
+
+#: .\users\views.py:55
+msgid "Send link"
+msgstr "Envoyer le lien"
+
+#: .\users\views.py:62
+msgid "If that address has an account, a reset link is on its way."
+msgstr "Si cette adresse a un compte, un lien est en route."
+
+#: .\users\views.py:85
+msgid "Welcome! Your account is ready."
+msgstr "Bienvenue ! Votre compte est prêt."
+
+#: .\users\views.py:93
+msgid "Create account"
+msgstr "Créer le compte"
+
+#: .\users\views.py:123
+msgid "Your details are saved."
+msgstr "Vos informations sont enregistrées."
+
+#: .\users\views.py:128
+msgid "Your details"
+msgstr "Vos informations"
+
+#: .\users\views.py:128
+msgid "Save details"
+msgstr "Enregistrer"

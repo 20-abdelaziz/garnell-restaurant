@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{% translate "Your account" %}{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <div class="head"><h1>{% blocktranslate with name=user.first_name|default:user.username %}Hello, {{ name }}{% endblocktranslate %}</h1>
+    <div class="row"><a href="{% url 'users:profile' %}">{% translate "Edit details" %}</a><a href="{% url 'security:overview' %}">{% translate "Security" %}</a><form method="post" action="{% url 'users:logout' %}">{% csrf_token %}<button class="link">{% translate "Log out" %}</button></form></div></div>
+  <div class="halves">
+    <div><h2>{% translate "Orders" %}</h2>
+      <ul class="rows">{% for o in orders %}<li><a href="{{ o.get_absolute_url }}"><strong>{{ o.number }}</strong> <span class="pill {{ o.status }}">{{ o.get_status_display }}</span><br><span class="muted">{{ o.created_at|date:"MONTH_DAY_FORMAT" }}, {% for i in o.items.all %}{{ i.label }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></a><strong>{{ o.total|money }}</strong></li>{% empty %}<li class="muted">{% translate "No orders yet." %} <a href="{% url 'menu:list' %}">{% translate "See the menu" %}</a></li>{% endfor %}</ul></div>
+    <div><h2>{% translate "Bookings" %}</h2>
+      <ul class="rows">{% for r in reservations %}<li><a href="{{ r.get_absolute_url }}"><strong>{{ r.date|day }}, {{ r.time|clock }}</strong><br><span class="muted">{% blocktranslate count n=r.guests %}{{ n }} guest{% plural %}{{ n }} guests{% endblocktranslate %}</span></a><span class="pill {{ r.status }}">{% if r.is_upcoming or r.status == "cancelled" %}{{ r.get_status_display }}{% else %}{% translate "Past" %}{% endif %}</span></li>{% empty %}<li class="muted">{% translate "No bookings yet." %} <a href="{% url 'book_table:book' %}">{% translate "Book a table" %}</a></li>{% endfor %}</ul></div>
+  </div>
+  <h2>{% translate "Favourites" %}</h2>
+  {% if favourites %}<div class="cards">{% for dish in favourites %}{% include "menu/_card.html" %}{% endfor %}</div>{% else %}<p class="muted">{% translate "Tap the heart on a dish to keep it here." %}</p>{% endif %}
+</section>
+{% endblock %}

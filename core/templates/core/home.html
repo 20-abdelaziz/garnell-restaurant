@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% load static i18n site %}
+{% block styles %}<link rel="stylesheet" href="{% static 'css/home.css' %}">{% endblock %}
+{% block scripts %}<script src="{% static 'js/home.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-row">
+    <div class="hero-text">
+      <h1>{% translate "Sushi rolled the moment you order" %}</h1>
+      <p>{% translate "Fresh fish, warm rice and poke bowls built by hand. Have it delivered, pick it up, or take a seat with us." %}</p>
+      <div class="row">
+        <a class="btn" href="{% url 'menu:list' %}">{% translate "Order now" %}</a>
+        <a class="btn ghost" href="{% url 'book_table:book' %}">{% translate "Book a table" %}</a>
+      </div>
+    </div>
+    <div class="hero-pic"><img class="hero-img" src="{% static 'image/nigiri.webp' %}" alt="{% translate 'Salmon nigiri wrapped in a band of nori' %}" width="1194" height="851" fetchpriority="high"></div>
+  </div>
+</section>
+
+{% if dishes %}
+<section class="belt" aria-label="{% translate 'Dishes on the belt' %}" data-belt>
+  <div class="belt-track">
+    {% for copy in "12" %}<ul{% if copy == "2" %} aria-hidden="true"{% endif %}>
+      {% for dish in dishes %}<li><a href="{{ dish.get_absolute_url }}"{% if copy == "2" %} tabindex="-1"{% endif %}><img src="{{ dish.image_url }}" alt="" width="150" height="150"><span>{{ dish.label }}</span></a></li>{% endfor %}
+    </ul>{% endfor %}
+  </div>
+  <button class="icon-btn belt-pause" type="button" aria-label="{% translate 'Pause the belt' %}" aria-pressed="false" data-belt-pause hidden><svg><use href="#i-pause"/></svg></button>
+</section>
+{% endif %}
+
+{% if featured %}
+<section class="wrap band">
+  <div class="head"><h2>{% translate "Tonight's favourites" %}</h2><a href="{% url 'menu:list' %}">{% translate "Full menu" %}</a></div>
+  <div class="cards rise">{% for dish in featured %}{% include "menu/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="green">
+  <div class="wrap band">
+    <h2>{% translate "What are you in the mood for?" %}</h2>
+    <ul class="cats">
+      {% for c in categories %}<li><a href="{% url 'menu:list' %}?category={{ c.slug }}"><span>{{ c.label }}</span><small>{% blocktranslate count n=c.dish_count %}{{ n }} dish{% plural %}{{ n }} dishes{% endblocktranslate %}</small></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap split">
+    <img class="bowl" src="{% static 'image/poke-bowl.webp' %}" alt="{% translate 'Poke bowl with salmon, edamame and avocado' %}" width="535" height="460" loading="lazy">
+    <div>
+      <h2>{% translate "Dinner for two, or twelve" %}</h2>
+      <p>{% translate "Pick a date and see which tables are free right away. No account and no deposit needed, and you can cancel online." %}</p>
+      <a class="btn light" href="{% url 'book_table:book' %}">{% translate "Find a table" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{% translate "Cart" %}{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1>{% translate "Your cart" %}</h1>
+  {% if cart.lines %}
+  <div class="two side">
+    <ul class="lines">
+      {% for line in cart.lines %}{% with name=line.dish.label %}
+      <li>
+        <img src="{{ line.dish.image_url }}" alt="" width="88" height="88">
+        <div><a href="{{ line.dish.get_absolute_url }}"><strong>{{ name }}</strong></a><span class="muted">{% blocktranslate with price=line.dish.price|money %}{{ price }} each{% endblocktranslate %}</span></div>
+        <form method="post" action="{% url 'orders:cart_update' line.dish.pk %}" data-quantity>
+          {% csrf_token %}<input type="hidden" name="action" value="set">
+          <span class="qty"><button type="button" data-step="-1" aria-label="{% translate 'One fewer' %}: {{ name }}">−</button><input type="number" name="quantity" value="{{ line.quantity }}" min="0" max="20" aria-label="{% translate 'Quantity' %}: {{ name }}"><button type="button" data-step="1" aria-label="{% translate 'One more' %}: {{ name }}">+</button></span>
+          <noscript><button class="link">{% translate "Update" %}</button></noscript>
+        </form>
+        <strong class="num">{{ line.total|money }}</strong>
+        <form method="post" action="{% url 'orders:cart_update' line.dish.pk %}">{% csrf_token %}<input type="hidden" name="action" value="set"><input type="hidden" name="quantity" value="0"><button class="link" aria-label="{% translate 'Remove' %}: {{ name }}">{% translate "Remove" %}</button></form>
+      </li>
+      {% endwith %}{% endfor %}
+    </ul>
+    <aside class="panel">
+      <p class="sum"><span>{% translate "Subtotal" %}</span><strong>{{ cart.subtotal|money }}</strong></p>
+      <p class="muted">{% blocktranslate with fee=restaurant.delivery_fee|money free=restaurant.free_delivery_from|money %}Delivery is {{ fee }}, free from {{ free }}. Pickup is free.{% endblocktranslate %}</p>
+      <a class="btn wide" href="{% url 'orders:checkout' %}">{% translate "Go to checkout" %}</a>
+      <a class="wide center" href="{% url 'menu:list' %}">{% translate "Add more dishes" %}</a>
+    </aside>
+  </div>
+  {% if together %}<div class="band"><h2>{% translate "Goes well with your order" %}</h2><div class="cards">{% for dish in together %}{% include "menu/_card.html" %}{% endfor %}</div></div>{% endif %}
+  {% else %}
+  <div class="empty"><h2>{% translate "Nothing here yet" %}</h2><p>{% translate "Add a roll or two and they'll wait for you here." %}</p><a class="btn" href="{% url 'menu:list' %}">{% translate "See the menu" %}</a></div>
+  {% endif %}
+</section>
+{% endblock %}

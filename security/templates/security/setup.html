@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Two-step login" %}{% endblock %}
+{% block content %}
+<section class="wrap page narrow">
+  <h1>{% translate "Two-step login" %}</h1>
+  <p class="lead">{% translate "Scan this with an authenticator app, then enter the code it shows." %}</p>
+  <div class="panel">
+    <img class="qr" src="{{ qr }}" alt="{% translate 'QR code for your authenticator app' %}" width="225" height="225">
+    <p>{% translate "Can't scan it? Type this key into the app:" %}<br><code dir="ltr">{{ secret }}</code></p>
+    <form method="post" class="stack">{% csrf_token %}{% for field in form %}{% include "partials/field.html" %}{% endfor %}<button class="btn wide">{% translate "Turn on" %}</button></form>
+  </div>
+</section>
+{% endblock %}

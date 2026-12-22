@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Menu" %}{% endblock %}
+{% block content %}
+<section class="wrap page">
+  <h1>{% translate "Menu" %}</h1>
+  <form class="filters" data-filters>
+    <div class="filter-row">
+      <input type="search" name="q" value="{{ query }}" placeholder="{% translate 'Search salmon, ramen, avocado…' %}" aria-label="{% translate 'Search the menu' %}">
+      <select name="sort" aria-label="{% translate 'Sort by' %}">{% for key, label in sort_options %}<option value="{{ key }}"{% if key == sort %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    </div>
+    <div class="chips" role="group" aria-label="{% translate 'Category' %}">
+      <label><input type="radio" name="category" value=""{% if not category %} checked{% endif %}><span>{% translate "All" %}</span></label>
+      {% for c in categories %}<label><input type="radio" name="category" value="{{ c.slug }}"{% if c.slug == category %} checked{% endif %}><span>{{ c.label }}</span></label>{% endfor %}
+    </div>
+    <div class="chips soft" role="group" aria-label="{% translate 'Diet' %}">
+      {% for key, label in diet_options %}<label><input type="checkbox" name="diet" value="{{ key }}"{% if key in diets %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+    </div>
+    <noscript><button class="btn">{% translate "Apply" %}</button></noscript>
+  </form>
+  <div data-results>{% include "menu/_results.html" %}</div>
+</section>
+{% endblock %}

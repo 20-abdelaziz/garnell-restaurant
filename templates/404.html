@@ -1,0 +1,4 @@
+{% extends "layout.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page not found" %}{% endblock %}
+{% block content %}<section class="wrap page narrow"><h1>{% translate "That page isn't on the menu" %}</h1><p class="lead">{% translate "The link may be old, or the dish may be gone." %}</p><a class="btn" href="{% url 'menu:list' %}">{% translate "See the menu" %}</a></section>{% endblock %}

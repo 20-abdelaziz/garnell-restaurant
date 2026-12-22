@@ -1,0 +1,12 @@
+<div class="field{% if field.errors %} bad{% endif %}">
+  {% if field.widget_type == "radioselect" %}
+  <fieldset class="choices"><legend>{{ field.label }}</legend>
+    {% for option in field %}<label>{{ option.tag }}<span>{{ option.choice_label }}</span></label>{% endfor %}
+  </fieldset>
+  {% else %}
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% endif %}
+  {{ field.errors }}
+  {% if field.help_text %}<div class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+</div>

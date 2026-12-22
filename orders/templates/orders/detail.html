@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% load i18n site %}
+{% block title %}{% blocktranslate with number=order.number %}Order {{ number }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<section class="wrap page"{% if order.is_active %} data-poll="{% url 'orders:status' order.code %}" data-status="{{ order.status }}"{% endif %}>
+  <h1>{% blocktranslate with number=order.number %}Order {{ number }}{% endblocktranslate %}</h1>
+  {% if order.status == "cancelled" %}<p class="notice">{% translate "This order was cancelled." %}</p>
+  {% else %}
+  <ol class="steps">{% for s in order.steps %}<li class="{% if s.done %}done{% endif %}"{% if s.current %} aria-current="step"{% endif %}>{{ s.label }}</li>{% endfor %}</ol>
+  {% if order.is_active %}<p class="muted">{% translate "This page updates by itself. Save its link to come back to it." %}</p>{% endif %}
+  {% endif %}
+  <div class="two side">
+    <div class="panel">
+      <ul class="plain">{% for item in order.items.all %}<li class="sum"><span>{{ item.quantity }} × {{ item.label }}</span><span>{{ item.total|money }}</span></li>{% endfor %}</ul>
+      <p class="sum"><span>{% translate "Subtotal" %}</span><span>{{ order.subtotal|money }}</span></p>
+      <p class="sum"><span>{% translate "Delivery" %}</span><span>{% if order.delivery_fee %}{{ order.delivery_fee|money }}{% else %}{% translate "Free" %}{% endif %}</span></p>
+      <p class="sum total"><span>{% translate "Total" %}</span><strong>{{ order.total|money }}</strong></p>
+    </div>
+    <aside class="panel">
+      <p><strong>{{ order.get_fulfilment_display }}</strong><br><bdi>{% if order.address %}{{ order.address }}{% else %}{{ restaurant.address }}{% endif %}</bdi></p>
+      <p>{{ order.name }}<br><bdi dir="ltr">{{ order.phone }}</bdi></p>
+      <p>{% translate "Payment" %}: {{ order.get_payment_display }}<br><span class="muted">{{ order.created_at|day }}, {{ order.created_at|clock }}</span></p>
+      {% if order.notes %}<p>{% translate "Note" %}: {{ order.notes }}</p>{% endif %}
+      {% if order.can_cancel %}<form method="post" action="{% url 'orders:cancel' order.code %}" data-confirm="{% translate 'Cancel this order?' %}">{% csrf_token %}<button class="btn ghost wide">{% translate "Cancel order" %}</button></form>{% endif %}
+      {% if user == order.user %}<form method="post" action="{% url 'orders:reorder' order.code %}">{% csrf_token %}<button class="btn wide">{% translate "Order this again" %}</button></form>{% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

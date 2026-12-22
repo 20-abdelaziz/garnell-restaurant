@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% load static i18n %}
+{% block title %}{% translate "About" %}{% endblock %}
+{% block content %}
+<section class="night">
+  <div class="wrap split">
+    <div>
+      <h1>{% translate "Hand-picked fish meets the art of sushi" %}</h1>
+      <p>{% blocktranslate with name=restaurant.name trimmed %}{{ name }} brings together traditional sushi and the bright, build-your-own spirit of Hawaiian poke. Everything is sliced, rolled and seasoned after you order it.{% endblocktranslate %}</p>
+    </div>
+    <img src="{% static 'image/poke-bowl.webp' %}" alt="{% translate 'Poke bowl with salmon, edamame and avocado' %}" width="535" height="460">
+  </div>
+</section>
+<section class="wrap band">
+  <dl class="facts">
+    <div><dt>{% translate "dishes on the menu" %}</dt><dd>{{ dish_count }}</dd></div>
+    <div><dt>{% translate "seats in the room" %}</dt><dd>{{ restaurant.seats }}</dd></div>
+    <div><dt>{% translate "days a week" %}</dt><dd>7</dd></div>
+  </dl>
+</section>
+<section class="green">
+  <div class="wrap band">
+    <h2>{% translate "How we work" %}</h2>
+    <div class="three">
+      <div><h3>{% translate "Made to order" %}</h3><p>{% translate "Rolls are never cut ahead of time. Follow your order live, from the kitchen to your door." %}</p></div>
+      <div><h3>{% translate "Clear about ingredients" %}</h3><p>{% translate "Every dish says if it's vegetarian, spicy or contains raw fish, and you can filter the menu by it." %}</p></div>
+      <div><h3>{% translate "Reviews you can trust" %}</h3><p>{% translate "Only guests who received a dish can review it." %}</p></div>
+    </div>
+    <p class="row"><a class="btn" href="{% url 'menu:list' %}">{% translate "See the menu" %}</a><a class="btn ghost" href="{% url 'core:contact' %}">{% translate "Get in touch" %}</a></p>
+  </div>
+</section>
+{% endblock %}

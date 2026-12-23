@@ -2,6 +2,13 @@
 
 A full-stack Django site for a sushi restaurant. Guests browse the menu, order for delivery or pickup and book tables. Staff run the day from a dashboard. The site speaks English, Arabic (right to left), French and Spanish, and has an AI waiter that recommends dishes from the live menu.
 
+## Demo
+
+<p align="center">
+  <a href="docs/demo.mp4"><img src="docs/demo.webp" width="800" alt="Demo video"></a>
+  <br><sub>Search, order, check out, switch to Arabic and manage orders from the staff dashboard. Recorded with demo data. <a href="docs/demo.mp4">Watch the full-quality video</a></sub>
+</p>
+
 ![Home page](docs/home.png)
 
 | Menu | Booking |
